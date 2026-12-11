@@ -2,7 +2,7 @@ import { create } from "zustand";
 import * as SecureStore from "expo-secure-store";
 import { router } from "expo-router";
 import api, { TOKEN_KEY } from "../api/client";
-import { API } from "../api/endpoints";
+import { API, APP_SLUG } from "../api/endpoints";
 import { connectSocket, disconnectSocket } from "../services/socket";
 import { useCallStore } from "./callStore";
 import {
@@ -10,6 +10,8 @@ import {
   unregisterPushToken,
 } from "../services/pushNotifications";
 import type { User } from "../types";
+
+const APP_ID = APP_SLUG;
 
 function connectSocketAndCallListeners() {
   connectSocket()
@@ -82,10 +84,10 @@ export const useAuthStore = create<AuthState>((set, get) => {
   login: async (identifier, password) => {
     const trimmedIdentifier = identifier.trim();
     const credentials = trimmedIdentifier.startsWith("+")
-      ? { phoneNumber: trimmedIdentifier.replace(/[()\s.-]/g, ""), password }
+      ? { phoneNumber: trimmedIdentifier.replace(/[()\s.-]/g, ""), password, appId: APP_ID }
       : trimmedIdentifier.includes("@")
-        ? { email: trimmedIdentifier, password }
-        : { username: trimmedIdentifier, password };
+        ? { email: trimmedIdentifier, password, appId: APP_ID }
+        : { username: trimmedIdentifier, password, appId: APP_ID };
     const { data } = await api.post(API.auth.login, credentials);
     const res = data.data || data;
     if (res.requiresTwoFactor) return res;
@@ -108,6 +110,7 @@ export const useAuthStore = create<AuthState>((set, get) => {
       username,
       email,
       password,
+      appId: APP_ID,
     });
     const res = data.data || data;
     const token = res.accessToken || res.token;

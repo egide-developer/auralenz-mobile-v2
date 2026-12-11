@@ -1,5 +1,5 @@
 import { io, Socket } from "socket.io-client";
-import { API_BASE_URL } from "../api/endpoints";
+import { API_BASE_URL, SOCKET_URL } from "../api/endpoints";
 import { TOKEN_KEY } from "../api/client";
 import * as SecureStore from "expo-secure-store";
 import Constants from 'expo-constants';
@@ -14,7 +14,7 @@ export async function connectSocket(): Promise<Socket> {
     return socket;
   }
 
-  let serverUrl = API_BASE_URL;
+  let serverUrl = SOCKET_URL || API_BASE_URL;
   
   // Enforce WSS in production
   if (Constants.expoConfig?.extra?.ENV === 'production' || process.env.NODE_ENV === 'production') {

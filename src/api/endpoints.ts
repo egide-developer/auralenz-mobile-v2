@@ -1,19 +1,19 @@
-export const API_BASE_URL =
-  process.env.EXPO_PUBLIC_API_URL || "https://aura-lens-backend-production.up.railway.app";
+export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL;
+export const SOCKET_URL = process.env.EXPO_PUBLIC_SOCKET_URL;
 
-export const APP_SLUG = "auralenz-app-slud-prod";
+export const APP_SLUG = "auralenz";
 
 export const API = {
   auth: {
-    login: "/api/auth/login",
-    register: "/api/auth/register",
-    logout: "/api/auth/logout",
+    login: "/api/um/auth/login",
+    register: "/api/um/auth/register",
+    logout: "/api/um/auth/logout",
     profile: "/api/auth/profile",
     avatar: "/api/auth/profile/avatar",
-    refresh: "/api/auth/refresh",
-    changePassword: "/api/auth/change-password",
-    forgotPassword: "/api/auth/forgot-password",
-    resetPassword: "/api/auth/reset-password",
+    refresh: "/api/um/auth/refresh",
+    changePassword: "/api/um/auth/change-password",
+    forgotPassword: "/api/um/auth/forgot-password",
+    resetPassword: "/api/um/auth/reset-password",
     verifyMfa: "/api/auth/mfa/verify",
     securityStatus: "/api/auth/security/status",
     emailMfaStart: "/api/auth/security/mfa/email/start",

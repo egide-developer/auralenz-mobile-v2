@@ -3,6 +3,7 @@ import * as SecureStore from "expo-secure-store";
 import { API_BASE_URL, APP_SLUG } from "./endpoints";
 
 const TOKEN_KEY = "auth_token";
+const APP_ID = APP_SLUG;
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -67,8 +68,8 @@ api.interceptors.response.use(
         if (!refreshToken) throw new Error("No refresh token");
 
         const { data } = await axios.post(
-          `${API_BASE_URL}/api/auth/refresh`,
-          { refreshToken },
+          `${API_BASE_URL}/api/um/auth/refresh`,
+          { refreshToken, appId: APP_ID },
           { headers: { "X-Client-Platform": "mobile" } },
         );
 
